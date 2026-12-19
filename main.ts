@@ -5,6 +5,7 @@ const entry = `Velvet Espresso Vanilla
 1) Toast beans, cocoa, cardamom dry, medium-low, 90 seconds, shaking: fragrant, not smoking. 2) Add water, orange, cinnamon, sugar, salt; bare simmer, never boil. 3) Add vanilla; simmer uncovered 20 min (extract: stir in off heat). 4) Lowest heat up to 3 h, adding 200 ml hot water every 45 min; never unattended; discard. Room only; not for drinking/skin.
 Scent: orange-cardamom sparkle over espresso crema and cocoa, melting into vanilla custard, soft caramel and dry cinnamon wood. Balanced, plush luxury; neither note dominates.`;
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry, "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(`${outputDir}/entry.txt`, entry, "utf8");
 console.log(entry.length);
